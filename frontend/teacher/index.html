@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>音乐教学平台 - 教师端</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-left">
+        <span class="logo">👨‍🏫</span>
+        <h1 class="title">教师工作台</h1>
+      </div>
+      <div class="header-right">
+        <span class="user-avatar">👨‍🏫</span>
+        <span class="user-name">王老师</span>
+      </div>
+    </header>
+
+    <nav class="bottom-nav">
+      <div class="nav-item active" data-page="home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">首页</span>
+      </div>
+      <div class="nav-item" data-page="schedule">
+        <span class="nav-icon">📅</span>
+        <span class="nav-label">课程表</span>
+      </div>
+      <div class="nav-item" data-page="students">
+        <span class="nav-icon">👥</span>
+        <span class="nav-label">学生</span>
+      </div>
+      <div class="nav-item" data-page="homework">
+        <span class="nav-icon">📝</span>
+        <span class="nav-label">作业</span>
+      </div>
+      <div class="nav-item" data-page="profile">
+        <span class="nav-icon">👤</span>
+        <span class="nav-label">我的</span>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <div id="page-home" class="page active">
+        <div class="greeting-card">
+          <h2>👋 王老师，您好！</h2>
+          <p>今天有 2 节课程待您授课</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number" id="todayLessons">2</div>
+            <div class="stat-label">今日课程</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="pendingHomework">3</div>
+            <div class="stat-label">待批改作业</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="totalStudents">5</div>
+            <div class="stat-label">在教学生</div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-header">
+            <h3>今日课程</h3>
+            <a href="#" class="link-btn" onclick="switchPage('schedule')">查看全部 →</a>
+          </div>
+          <div id="todayLessonsList" class="lesson-list">
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-header">
+            <h3>待批改作业</h3>
+            <a href="#" class="link-btn" onclick="switchPage('homework')">全部作业 →</a>
+          </div>
+          <div id="pendingHomeworkList" class="homework-list">
+          </div>
+        </div>
+      </div>
+
+      <div id="page-schedule" class="page">
+        <div class="page-header">
+          <h2>课程表</h2>
+          <p class="page-subtitle">查看和管理您的排课</p>
+        </div>
+
+        <div class="calendar-week">
+          <button class="week-btn" onclick="changeWeek(-1)">‹</button>
+          <div class="week-dates" id="weekDates">
+          </div>
+          <button class="week-btn" onclick="changeWeek(1)">›</button>
+        </div>
+
+        <div class="section">
+          <div class="section-header">
+            <h3 id="selectedDateTitle">6月11日 周四</h3>
+            <button class="small-btn" onclick="showAddLessonModal()">+ 添加课程</button>
+          </div>
+          <div id="dayLessons" class="lesson-list">
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>本周课程概览</h3>
+          <div id="weekLessons" class="week-lessons-list">
+          </div>
+        </div>
+      </div>
+
+      <div id="page-students" class="page">
+        <div class="page-header">
+          <h2>我的学生</h2>
+          <p class="page-subtitle">管理您的学生</p>
+        </div>
+
+        <div class="search-bar">
+          <input type="text" placeholder="搜索学生...">
+        </div>
+
+        <div id="studentList" class="student-list">
+        </div>
+      </div>
+
+      <div id="page-homework" class="page">
+        <div class="page-header">
+          <h2>作业管理</h2>
+          <p class="page-subtitle">布置和批改学生作业</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-tabs" id="homeworkTabs">
+            <span class="filter-tab active" data-status="all">全部</span>
+            <span class="filter-tab" data-status="submitted">待批改</span>
+            <span class="filter-tab" data-status="pending">待提交</span>
+            <span class="filter-tab" data-status="graded">已批改</span>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button class="primary-btn small" onclick="showAssignHomeworkModal()">+ 布置作业</button>
+        </div>
+
+        <div id="teacherHomeworkList" class="homework-list-full">
+        </div>
+      </div>
+
+      <div id="page-profile" class="page">
+        <div class="profile-header">
+          <div class="profile-avatar">👨‍🏫</div>
+          <div class="profile-info">
+            <h2>王老师</h2>
+            <p class="profile-instrument">🎹 高级钢琴教师 · 10年教龄</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">4.9</div>
+            <div class="stat-label">评分</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">128</div>
+            <div class="stat-label">评价数</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">5</div>
+            <div class="stat-label">在教学生</div>
+          </div>
+        </div>
+
+        <div class="teacher-detail">
+          <h3>个人简介</h3>
+          <p>中央音乐学院钢琴系硕士，曾获全国钢琴比赛金奖，教学耐心细致。</p>
+        </div>
+
+        <div class="teacher-detail">
+          <h3>擅长领域</h3>
+          <div class="tag-list">
+            <span class="tag">古典钢琴</span>
+            <span class="tag">流行钢琴</span>
+            <span class="tag">考级辅导</span>
+          </div>
+        </div>
+
+        <div class="menu-list">
+          <div class="menu-item" onclick="goToStudentApp()">
+            <span class="menu-icon">👦</span>
+            <span class="menu-text">切换到学生端</span>
+            <span class="menu-arrow">›</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-icon">⚙️</span>
+            <span class="menu-text">设置</span>
+            <span class="menu-arrow">›</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="gradeModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="gradeModalTitle">批改作业</h3>
+        <button class="close-btn" onclick="closeGradeModal()">×</button>
+      </div>
+      <div class="modal-body" id="gradeModalBody">
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeGradeModal()">取消</button>
+        <button class="primary-btn" onclick="submitGrade()">确认批改</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="assignHomeworkModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>布置新作业</h3>
+        <button class="close-btn" onclick="closeAssignModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>选择学生</label>
+          <select id="assignStudent">
+            <option value="s1">小明</option>
+            <option value="s2">小红</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>作业标题</label>
+          <input type="text" id="assignTitle" placeholder="例如：第一周课后练习">
+        </div>
+        <div class="form-group">
+          <label>作业要求</label>
+          <textarea id="assignDesc" placeholder="请输入作业要求..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>练习曲目</label>
+          <textarea id="assignTracks" placeholder="每行一首曲目，格式：曲目名 - BPM - 建议练习分钟"></textarea>
+        </div>
+        <div class="form-group">
+          <label>截止日期</label>
+          <input type="date" id="assignDeadline">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeAssignModal()">取消</button>
+        <button class="primary-btn" onclick="submitAssignHomework()">布置作业</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="addLessonModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>添加课程</h3>
+        <button class="close-btn" onclick="closeAddLessonModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>选择学生</label>
+          <select id="addLessonStudent">
+            <option value="s1">小明</option>
+            <option value="s2">小红</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>日期</label>
+          <input type="date" id="addLessonDate">
+        </div>
+        <div class="form-group">
+          <label>时间</label>
+          <select id="addLessonTime">
+            <option value="09:00">09:00</option>
+            <option value="10:00">10:00</option>
+            <option value="11:00">11:00</option>
+            <option value="14:00">14:00</option>
+            <option value="15:00">15:00</option>
+            <option value="16:00">16:00</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>时长（分钟）</label>
+          <select id="addLessonDuration">
+            <option value="45">45分钟</option>
+            <option value="60">60分钟</option>
+            <option value="90">90分钟</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeAddLessonModal()">取消</button>
+        <button class="primary-btn" onclick="submitAddLesson()">确认添加</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

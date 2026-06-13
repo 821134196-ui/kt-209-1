@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>练琴打卡</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-left">
+        <button class="back-btn" onclick="goBack()">←</button>
+        <h1 class="title">练琴打卡</h1>
+      </div>
+      <div class="header-right">
+        <button class="icon-btn" onclick="showReminderSettings()">🔔</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="streak-hero">
+        <div class="streak-flame">🔥</div>
+        <div class="streak-info">
+          <div class="streak-days">
+            <span id="currentStreak">0</span>
+            <span class="days-label">天</span>
+          </div>
+          <div class="streak-text">连续打卡</div>
+        </div>
+        <div class="streak-stats">
+          <div class="streak-stat">
+            <div class="stat-value" id="longestStreak">0</div>
+            <div class="stat-label">最长连续</div>
+          </div>
+          <div class="streak-divider"></div>
+          <div class="streak-stat">
+            <div class="stat-value" id="totalDays">0</div>
+            <div class="stat-label">累计天数</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="today-card">
+        <div class="today-header">
+          <h2>今日练琴</h2>
+          <span class="today-date" id="todayDate">6月11日</span>
+        </div>
+        
+        <div class="today-status">
+          <div class="status-icon" id="todayStatusIcon">⏰</div>
+          <div class="status-text" id="todayStatusText">今日尚未打卡</div>
+        </div>
+
+        <div class="practice-time-display">
+          <div class="time-number" id="todayMinutes">0</div>
+          <div class="time-unit">分钟</div>
+        </div>
+
+        <div class="progress-bar">
+          <div class="progress-fill" id="todayProgress" style="width: 0%"></div>
+        </div>
+        <div class="progress-label">
+          <span id="goalProgress">0%</span>
+          <span>目标: 60分钟</span>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn-secondary" onclick="showAddPracticeModal()">
+            <span>➕</span> 记录练琴
+          </button>
+          <button class="btn-primary" onclick="startPracticeTimer()">
+            <span>▶️</span> 开始计时
+          </button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <h3>打卡日历</h3>
+          <div class="month-nav">
+            <button class="month-btn" onclick="changeMonth(-1)">‹</button>
+            <span id="currentMonth">2026年6月</span>
+            <button class="month-btn" onclick="changeMonth(1)">›</button>
+          </div>
+        </div>
+        
+        <div class="calendar-grid" id="calendarGrid">
+        </div>
+
+        <div class="calendar-legend">
+          <span><i class="legend-dot level-0"></i> 未练</span>
+          <span><i class="legend-dot level-1"></i> 1-30分</span>
+          <span><i class="legend-dot level-2"></i> 31-60分</span>
+          <span><i class="legend-dot level-3"></i> 60分+</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <h3>本周统计</h3>
+        </div>
+        
+        <div class="week-stats">
+          <div class="week-stat-card">
+            <div class="week-stat-icon">⏱️</div>
+            <div>
+              <div class="week-stat-value" id="weekTotalMinutes">0</div>
+              <div class="week-stat-label">总练习时长(分钟)</div>
+            </div>
+          </div>
+          <div class="week-stat-card">
+            <div class="week-stat-icon">📅</div>
+            <div>
+              <div class="week-stat-value" id="weekActiveDays">0</div>
+              <div class="week-stat-label">活跃天数</div>
+            </div>
+          </div>
+          <div class="week-stat-card">
+            <div class="week-stat-icon">📊</div>
+            <div>
+              <div class="week-stat-value" id="weekAverage">0</div>
+              <div class="week-stat-label">日均(分钟)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="week-bars">
+          <div class="week-bars-title">每日练习时长</div>
+          <div class="week-bars-chart" id="weekBarsChart">
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <h3>曲目练习</h3>
+          <a href="#" class="link-btn" onclick="addTrack()">+ 添加</a>
+        </div>
+        
+        <div class="track-list" id="trackList">
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <h3>里程碑</h3>
+        </div>
+        
+        <div class="milestone-list" id="milestoneList">
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <h3>最近记录</h3>
+        </div>
+        
+        <div class="recent-list" id="recentList">
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="addPracticeModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>记录练琴</h3>
+        <button class="close-btn" onclick="closeAddPracticeModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>练习时长（分钟）</label>
+          <div class="time-picker">
+            <button class="time-btn" onclick="adjustMinutes(-10)">-10</button>
+            <input type="number" id="practiceMinutes" value="30" min="0" max="480">
+            <button class="time-btn" onclick="adjustMinutes(10)">+10</button>
+          </div>
+          <div class="quick-times">
+            <span class="quick-time" onclick="setMinutes(15)">15分钟</span>
+            <span class="quick-time" onclick="setMinutes(30)">30分钟</span>
+            <span class="quick-time" onclick="setMinutes(45)">45分钟</span>
+            <span class="quick-time" onclick="setMinutes(60)">1小时</span>
+            <span class="quick-time" onclick="setMinutes(90)">1.5小时</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>练习内容</label>
+          <div class="practice-tags">
+            <span class="practice-tag" data-tag="哈农">哈农</span>
+            <span class="practice-tag" data-tag="音阶">音阶练习</span>
+            <span class="practice-tag" data-tag="琶音">琶音练习</span>
+            <span class="practice-tag" data-tag="练习曲">练习曲</span>
+            <span class="practice-tag" data-tag="乐曲">乐曲</span>
+            <span class="practice-tag" data-tag="视奏">视奏</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>练习笔记</label>
+          <textarea id="practiceNotes" placeholder="记录一下今天的练习心得..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeAddPracticeModal()">取消</button>
+        <button class="btn-primary" onclick="submitPractice()">确认打卡</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="timerModal" class="modal fullscreen">
+    <div class="timer-content">
+      <div class="timer-header">
+        <button class="close-btn light" onclick="stopPracticeTimer()">×</button>
+      </div>
+      
+      <div class="timer-display">
+        <div class="timer-circle">
+          <svg class="timer-progress">
+            <circle cx="120" cy="120" r="110" stroke="rgba(255,255,255,0.2)" stroke-width="8" fill="none"/>
+            <circle id="timerCircle" cx="120" cy="120" r="110" stroke="#fff" stroke-width="8" fill="none"
+                    stroke-dasharray="691" stroke-dashoffset="691" stroke-linecap="round"/>
+          </svg>
+          <div class="timer-text">
+            <span id="timerDisplay">00:30:00</span>
+            <span class="timer-label">练琴中...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timer-tracks">
+        <div class="timer-track-current">
+          <span class="track-icon">🎼</span>
+          <span id="timerTrackName">自由练习</span>
+        </div>
+      </div>
+
+      <div class="timer-controls">
+        <button class="timer-btn" id="pauseBtn" onclick="togglePause()">
+          <span id="pauseIcon">⏸️</span>
+        </button>
+        <button class="timer-btn primary" onclick="finishPractice()">
+          <span>✅</span>
+          <span>完成</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="reminderModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>练琴提醒</h3>
+        <button class="close-btn" onclick="closeReminderModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="reminderEnabled" checked>
+            开启每日提醒
+          </label>
+        </div>
+        <div class="form-group">
+          <label>提醒时间</label>
+          <input type="time" id="reminderTime" value="19:00">
+        </div>
+        <div class="form-group">
+          <label>重复</label>
+          <div class="day-selector">
+            <span class="day-option active">日</span>
+            <span class="day-option active">一</span>
+            <span class="day-option active">二</span>
+            <span class="day-option active">三</span>
+            <span class="day-option active">四</span>
+            <span class="day-option active">五</span>
+            <span class="day-option active">六</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" onclick="saveReminder()" style="flex:1;">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "music-practice-app",
+  "version": "1.0.0",
+  "description": "乐器教学与练琴打卡全栈应用",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "uuid": "^9.0.0"
+  }
+}

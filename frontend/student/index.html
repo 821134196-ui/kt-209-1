@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>音乐学习平台 - 学生端</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-left">
+        <span class="logo">🎵</span>
+        <h1 class="title">音乐学习</h1>
+      </div>
+      <div class="header-right">
+        <span class="user-avatar">👦</span>
+        <span class="user-name">小明</span>
+      </div>
+    </header>
+
+    <nav class="bottom-nav">
+      <div class="nav-item active" data-page="home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">首页</span>
+      </div>
+      <div class="nav-item" data-page="courses">
+        <span class="nav-icon">📚</span>
+        <span class="nav-label">课程</span>
+      </div>
+      <div class="nav-item" data-page="homework">
+        <span class="nav-icon">📝</span>
+        <span class="nav-label">作业</span>
+      </div>
+      <div class="nav-item" data-page="sheets">
+        <span class="nav-icon">🎼</span>
+        <span class="nav-label">乐谱</span>
+      </div>
+      <div class="nav-item" data-page="profile">
+        <span class="nav-icon">👤</span>
+        <span class="nav-label">我的</span>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <div id="page-home" class="page active">
+        <div class="greeting-card">
+          <h2>👋 你好，小明</h2>
+          <p>今天也要坚持练琴哦！</p>
+          <div class="streak-badge">
+            <span class="streak-icon">🔥</span>
+            <span class="streak-text">连续打卡 <b id="currentStreak">-</b> 天</span>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-header">
+            <h3>今日练习</h3>
+            <a href="../practice/index.html" class="link-btn">去打卡 →</a>
+          </div>
+          <div class="today-practice-card">
+            <div class="practice-minutes">
+              <span class="minutes-number" id="todayMinutes">0</span>
+              <span class="minutes-unit">分钟</span>
+            </div>
+            <div class="practice-tip">距离目标还差 30 分钟，加油！</div>
+            <button class="primary-btn" onclick="goToPractice()">开始练琴</button>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-header">
+            <h3>即将开始的课程</h3>
+          </div>
+          <div id="upcomingLessons" class="lesson-list">
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-header">
+            <h3>待完成作业</h3>
+            <a href="#" class="link-btn" onclick="switchPage('homework')">查看全部 →</a>
+          </div>
+          <div id="pendingHomework" class="homework-list">
+          </div>
+        </div>
+      </div>
+
+      <div id="page-courses" class="page">
+        <div class="page-header">
+          <h2>课程中心</h2>
+          <p class="page-subtitle">发现适合你的乐器和老师</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-tabs" id="instrumentTabs">
+            <span class="filter-tab active" data-instrument="all">全部</span>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>推荐老师</h3>
+          <div id="teacherList" class="teacher-grid">
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>热门课程包</h3>
+          <div id="coursePackageList" class="course-grid">
+          </div>
+        </div>
+      </div>
+
+      <div id="page-homework" class="page">
+        <div class="page-header">
+          <h2>作业中心</h2>
+          <p class="page-subtitle">查看和提交你的课后作业</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-tabs" id="homeworkTabs">
+            <span class="filter-tab active" data-status="all">全部</span>
+            <span class="filter-tab" data-status="pending">待提交</span>
+            <span class="filter-tab" data-status="submitted">已提交</span>
+            <span class="filter-tab" data-status="graded">已批改</span>
+          </div>
+        </div>
+
+        <div id="homeworkList" class="homework-list-full">
+        </div>
+      </div>
+
+      <div id="page-sheets" class="page">
+        <div class="page-header">
+          <h2>乐谱库</h2>
+          <p class="page-subtitle">丰富的乐谱资源</p>
+        </div>
+
+        <div class="search-bar">
+          <input type="text" id="sheetSearch" placeholder="搜索乐谱或作曲家...">
+        </div>
+
+        <div id="sheetList" class="sheet-grid">
+        </div>
+      </div>
+
+      <div id="page-profile" class="page">
+        <div class="profile-header">
+          <div class="profile-avatar">👦</div>
+          <div class="profile-info">
+            <h2>小明</h2>
+            <p class="profile-instrument">🎹 钢琴 · 初级</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number" id="totalHours">120</div>
+            <div class="stat-label">累计练琴(小时)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="statStreak">7</div>
+            <div class="stat-label">连续打卡(天)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="statLongest">15</div>
+            <div class="stat-label">最长连续(天)</div>
+          </div>
+        </div>
+
+        <div class="menu-list">
+          <div class="menu-item" onclick="switchPage('homework')">
+            <span class="menu-icon">📝</span>
+            <span class="menu-text">我的作业</span>
+            <span class="menu-arrow">›</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-icon">📅</span>
+            <span class="menu-text">我的课程表</span>
+            <span class="menu-arrow">›</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-icon">🎼</span>
+            <span class="menu-text">我的乐谱</span>
+            <span class="menu-arrow">›</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-icon">💬</span>
+            <span class="menu-text">我的动态</span>
+            <span class="menu-arrow">›</span>
+          </div>
+          <div class="menu-item" onclick="goToTeacherApp()">
+            <span class="menu-icon">👨‍🏫</span>
+            <span class="menu-text">切换到教师端</span>
+            <span class="menu-arrow">›</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="homeworkDetailModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="hwDetailTitle">作业详情</h3>
+        <button class="close-btn" onclick="closeModal()">×</button>
+      </div>
+      <div class="modal-body" id="hwDetailBody">
+      </div>
+      <div class="modal-footer" id="hwDetailFooter">
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
